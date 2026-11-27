@@ -1,0 +1,6 @@
+{
+  "name": "RoGuard",
+  "description": "Pre-import Roblox Studio security scanner for .rbxm, .rbxmx, and .rbxl files and Creator Store Asset IDs. Detects backdoors, obfuscated Luau, hidden injectors, and data exfiltration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

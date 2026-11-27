@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile storing authenticated developer metadata.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "createdAt"]
+    },
+    "ScannedAsset": {
+      "title": "ScannedAsset",
+      "description": "Cached and public security scan report for a Roblox file hash or Creator Store Asset ID.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assetId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "fileHash": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "sourceType": {
+          "type": "string",
+          "enum": ["file", "asset"]
+        },
+        "riskLevel": {
+          "type": "string",
+          "enum": ["Safe", "Suspicious", "Malicious"]
+        },
+        "trustScore": {
+          "type": "integer"
+        },
+        "totalScripts": {
+          "type": "integer"
+        },
+        "flaggedCount": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "isPublic": {
+          "type": "boolean"
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "lastScannedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "assetName",
+        "sourceType",
+        "riskLevel",
+        "trustScore",
+        "totalScripts",
+        "flaggedCount",
+        "summary",
+        "isPublic",
+        "ownerUid",
+        "lastScannedAt"
+      ]
+    },
+    "AssetWatcher": {
+      "title": "AssetWatcher",
+      "description": "Private user subscription to monitor a Roblox Asset ID via Discord webhook or email.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "assetId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[0-9]+$"
+        },
+        "assetName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "channel": {
+          "type": "string",
+          "enum": ["discord", "email"]
+        },
+        "discordWebhookUrl": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "alertEmail": {
+          "type": "string",
+          "maxLength": 254
+        },
+        "ownerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "assetId", "assetName", "channel", "ownerUid", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents isolated per authenticated user."
+    },
+    "/scanned_assets/{scanId}": {
+      "schema": { "$ref": "#/entities/ScannedAsset" },
+      "description": "Persisted scan reports keyed by deterministic scan ID (public feed items and user-saved reports)."
+    },
+    "/asset_watchers/{watcherId}": {
+      "schema": { "$ref": "#/entities/AssetWatcher" },
+      "description": "Private Discord webhook and email monitoring subscriptions owned by authenticated users."
+    }
+  }
+}
